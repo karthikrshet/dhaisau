@@ -36,4 +36,7 @@ line-length = 120
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "C4", "PT", "RUF"]
-ignore = ["RUF001", "RUF002", "RUF003"]  # Indian scripts are the point here, not a typo
+ignore = [
+  "RUF001", "RUF002", "RUF003",  # Indian scripts are the point here, not a typo
+  "E501", "SIM905",  # word lists read better as words, and as full rows
+]
