@@ -28,21 +28,20 @@ def _check(rupees: int) -> None:
 def hindi(rupees: int, script: Script = "latin") -> list[str]:
     """The full form first, then the shorter forms with dedh, dhai, sava, saadhe and paune."""
     _check(rupees)
-    pick = 1 if script == "native" else 2
     words: list[str] = []
     rest = rupees
-    for scale in _HINDI_SCALES:
-        count, rest = divmod(rest, scale[0])
+    for size, native, latin in _HINDI_SCALES:
+        count, rest = divmod(rest, size)
         if count:
-            words += [_first(HINDI[count], script), scale[pick]]
+            words += [_first(HINDI[count], script), (native if script == "native" else latin)]
     if rest:
         words.append(_first(HINDI[rest], script))
     out = [" ".join(words)]
     dedh, dhai, sava, saadhe, paune = ("डेढ़ ढाई सवा साढ़े पौने" if script == "native" else "dedh dhai sava saadhe paune").split()
-    for scale in _HINDI_SCALES:
-        times = Fraction(rupees, scale[0])
+    for size, native, latin in _HINDI_SCALES:
+        times = Fraction(rupees, size)
         whole, part = times.numerator // times.denominator, times % 1
-        if times > (10 if scale[0] == 100 else 99) or (part == 0) or part.denominator not in (2, 4):
+        if times > (10 if size == 100 else 99) or (part == 0) or part.denominator not in (2, 4):
             continue
         if times == Fraction(3, 2):
             said = dedh
@@ -58,7 +57,7 @@ def hindi(rupees: int, script: Script = "latin") -> list[str]:
             said = f"{paune} {_first(HINDI[whole + 1], script)}"
         else:
             continue
-        out.append(f"{said} {scale[pick]}")
+        out.append(f"{said} {(native if script == "native" else latin)}")
     if 1100 <= rupees <= 1900 and rupees % 100 == 0:
         out.append(f"{_first(HINDI[rupees // 100], script)} {'सौ' if script == 'native' else 'sau'}")
     return out
@@ -67,7 +66,6 @@ def hindi(rupees: int, script: Script = "latin") -> list[str]:
 def kannada(rupees: int, script: Script = "latin") -> list[str]:
     """The full form first, then the shorter form with onduvare, eraduvare and so on."""
     _check(rupees)
-    pick = 1 if script == "native" else 2
 
     def below_thousand(n: int) -> list[str]:
         hundreds, rest = divmod(n, 100)
@@ -81,15 +79,15 @@ def kannada(rupees: int, script: Script = "latin") -> list[str]:
 
     words: list[str] = []
     rest = rupees
-    for scale in _KANNADA_SCALES:
-        count, rest = divmod(rest, scale[0])
+    for size, native, latin in _KANNADA_SCALES:
+        count, rest = divmod(rest, size)
         if count:
-            words += [*below_thousand(count), _KANNADA_BEFORE_MORE[scale[pick]] if rest else scale[pick]]
+            words += [*below_thousand(count), _KANNADA_BEFORE_MORE[(native if script == "native" else latin)] if rest else (native if script == "native" else latin)]
     out = [" ".join(words + below_thousand(rest))]
-    for scale in _KANNADA_SCALES:
-        times = Fraction(rupees, scale[0])
+    for size, native, latin in _KANNADA_SCALES:
+        times = Fraction(rupees, size)
         if times.denominator == 2 and 1 < times < 11:
-            out.append(f"{_first(KANNADA_HALVES[times.numerator // 2 - 1], script)} {scale[pick]}")
+            out.append(f"{_first(KANNADA_HALVES[times.numerator // 2 - 1], script)} {(native if script == "native" else latin)}")
     return out
 
 

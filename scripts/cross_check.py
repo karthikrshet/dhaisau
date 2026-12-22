@@ -2,8 +2,8 @@
 
     pip install indic-numtowords && python scripts/cross_check.py
 
-It fails if we read any of their numbers differently, apart from their two known slips in Kannada:
-83 is written with the word for 82, and some words are cut off after "ನೂ".
+It fails if we read any of their numbers differently, apart from their three known slips in Kannada:
+83 is written with the word for 82, some words are cut off after "ನೂ", and a last 7 is written twice.
 """
 
 import random
@@ -19,7 +19,7 @@ NUMBERS = [*range(1, 1000), *(random.randrange(1000, 10**8) for _ in range(3000)
 
 def their_slip(number: int, text: str) -> bool:
     has_83 = any(int(group) % 100 == 83 for group in (number % 1000, number // 1000 % 100, number // 100_000 % 100, number // 10**7))
-    return has_83 or any(word.endswith("ನೂ") for word in text.split())
+    return has_83 or text.endswith("ಯೋಳು") or any(word.endswith("ನೂ") for word in text.split())
 
 
 failed = 0
