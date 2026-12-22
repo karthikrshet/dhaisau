@@ -28,19 +28,19 @@ flowchart LR
   P --> Q[Payment guard<br/>confirm before paying]
 ```
 
-| Part | Job | Status |
+| Part | Job | Phase |
 | --- | --- | --- |
-| `lexicon` | every number word, spelling and script, with its value | phase 1 |
-| `parse` | find amounts in any text, including mixed languages | phase 1 |
-| `speak` | list the ways an amount is really said | phase 1 |
-| `score` | compare a transcript with the true amount | phase 1 |
-| `prompts` | sheets for volunteers to read | phase 1 |
-| `collect` | consent, recording checks, speaker splits | phase 2 |
-| `providers` | one small adapter per speech service or model | phase 3 |
-| `run` | send audio, store raw answers, resume after failure | phase 3 |
-| `board` | the public page, with audio of every mistake | phase 4 |
-| `train` | fine-tune an open model and test it the same way | phase 5 |
-| `guard` | decide: pay, ask again, or refuse | phase 6 |
+| `lexicon` | every number word, spelling and script, with its value | 1 |
+| `parse` | find amounts in any text, including mixed languages | 1 |
+| `speak` | list the ways an amount is really said | 1 |
+| `score` | compare a transcript with the true amount | 1 |
+| `prompts` | sheets for volunteers to read | 1 |
+| `collect`, `audio`, `review` | consent, recording checks, speaker splits, second listener | 2 |
+| `providers` | Sarvam, ElevenLabs, Whisper, or any program that speaks JSON lines | 3 |
+| `run` | send audio, store raw answers, resume, stop at a spending limit | 3 |
+| `board` | scores, margins, and every reason why a result may not be published yet | 4 |
+| `train` | training files for NeMo, from people outside the test | 5 |
+| `guard`, `sandpay` | read back, wait for a plain yes, then pay into a local test gateway | 6 |
 
 ## Decisions
 
@@ -58,10 +58,14 @@ flowchart LR
 
 **7. Every score has a margin.** Results carry 95% intervals, resampled by speaker, because fifty clips from one person are not fifty independent facts. Two models whose intervals overlap are not ranked against each other.
 
+**8. Publishing is refused by default.** `board --publish` lists what stands in the way: computer voices, unheard clips, missing answers, unconfirmed mistakes, or no written permission from a company. None of these can be switched off with a flag.
+
+**9. The guard trusts nobody's hearing.** It never pays on a transcript alone. It reads the amount back and needs a plain yes to that same amount. If the payment service does not answer, the payment counts as unsure and is never sent again by itself.
+
 ## Voices are personal data
 
 - Volunteers are adults, agree in writing in a language they read, and can withdraw. Withdrawing removes their audio from the next release.
-- Files carry a random speaker number, never a name. We store only what the study needs: first language, region, age band, and the phone or microphone used.
+- Files carry a random speaker number, never a name. We store only what the study needs: first language, region, age band, and whether the place was quiet.
 - Prompts never contain real names, account numbers, UPI IDs or OTPs.
 - Audio is sent to a speech service only if the volunteer agreed to that as well.
 - Interns and employees are asked by someone who does not grade or manage them, and saying no has no effect on them.
@@ -75,8 +79,11 @@ flowchart LR
 ## Layout
 
 ```
-src/dhaisau/     the library
-tests/           checked by hand-written cases and by round trips over every number
-data/            prompts and, later, the test set's index
-docs/            this file, the plan, and the rules for data
+src/dhaisau/     the library and the command line
+site/            the scoreboard and the recording page, no build step
+examples/        wrappers for other models
+training/        fine-tuning with NeMo
+scripts/         checks, computer voices for testing, sheets for the site
+tests/           hand-written cases, and round trips over every number
+docs/            this file, the plan, the method, and the rules for data
 ```
