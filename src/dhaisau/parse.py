@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from fractions import Fraction
 
-from .lexicon import Word, look_up
+from .lexicon import Word, look_up, split_hundreds
 from .text import clean
 
 _TOKEN = re.compile(r"\d[\d,]*(?:\.\d+)?|₹|%|[a-z\u0900-\u0963\u0970-\u097f\u0c80-\u0ce5]+|[.?!।;\n]")
@@ -42,11 +42,13 @@ class Amount:
     """Other amounts the same words could mean."""
     informal: bool = False
     """Shorthand such as "two fifty" for 250."""
+    unknown: str | None = None
+    """A word we do not know stood between the number and the rupees, so part of it may be missing."""
 
     @property
     def clear(self) -> bool:
         """True when there is exactly one sensible reading. Do not pay without asking otherwise."""
-        return self.value is not None and not self.other and not self.informal
+        return self.value is not None and not self.other and not self.informal and self.unknown is None
 
 
 @dataclass(frozen=True)
@@ -56,6 +58,8 @@ class _Token:
     digits: Fraction | None
     glued: bool
     """No space before it, as in "5k"."""
+    shown: str | None = None
+    """What to show for a joined word that was taken apart: all of it once, then nothing."""
 
 
 @dataclass(frozen=True)
@@ -82,7 +86,10 @@ def _tokens(text: str) -> list[_Token]:
         elif glued and part in _AFTER_DIGITS and out and out[-1].digits is not None:
             out.append(_Token(part, Word("scale", Fraction(_AFTER_DIGITS[part]), "en"), None, True))
         else:
-            out.append(_Token(part, look_up(part), None, glued))
+            word = look_up(part)
+            joined = split_hundreds(part) if word is None else None
+            for n, piece in enumerate(joined or (part,)):
+                out.append(_Token(piece, word or look_up(piece), None, glued, (part if n == 0 else "") if joined else None))
     return out
 
 
@@ -246,10 +253,15 @@ class _Parser:
             digits = tokens[0].text if tokens[0].digits is not None else ""
             if not part.scaled and (len(digits.replace(",", "").split(".")[0]) >= 9 or (len(digits) > 1 and digits[0] == "0" and digits[1] != ".")):
                 return None  # a phone number, an account number or a code
-        return self.build(low, high, begin, end, currency, part.informal), end
+        found = self.build(low, high, begin, end, currency, part.informal)
+        if not currency and end < len(self.tokens):
+            after = self.tokens[end]
+            if after.word is None and after.digits is None and after.text not in _STOPS and self.kind(end + 1) == "rupee":
+                return replace(found, unknown=after.text, currency=True), end + 2
+        return found, end
 
     def build(self, low: Fraction, high: Fraction, begin: int, end: int, currency: bool, informal: bool) -> Amount:
-        words = " ".join(t.text for t in self.tokens[begin:end])
+        words = " ".join(filter(None, (t.text if t.shown is None else t.shown for t in self.tokens[begin:end])))
         if low != high:
             return Amount(None, words, currency, _money(low), _money(high), informal=informal)
         other: tuple[Decimal, ...] = ()
