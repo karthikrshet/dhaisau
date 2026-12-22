@@ -248,6 +248,8 @@ class _Parser:
             tokens = self.tokens[begin:end]
             if self.text(end) in _UNITS or (not part.scaled and not bare):
                 return None
+            if not part.scaled and end == begin + 1 and self.text(begin) in {"do", "दो"} and self.text(begin - 1) in _VERBS:
+                return None  # "250 bhej do": here "do" is "give"
             if not part.scaled and all(t.word is not None and (t.word.weak or t.word.kind != "number") for t in tokens):
                 return None
             digits = tokens[0].text if tokens[0].digits is not None else ""
