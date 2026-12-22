@@ -26,6 +26,8 @@ class Result:
     outcome: Outcome
     expected: Decimal
     heard: Decimal | None = None
+    unknown: str | None = None
+    """A word the parser does not know. Add it to the lexicon, or listen to the clip."""
 
     @property
     def times(self) -> Decimal | None:
@@ -39,11 +41,13 @@ def score(transcript: str, expected: Decimal | int | str) -> Result:
     if want <= 0:
         raise ValueError("the expected amount must be above zero")
     found = amounts(transcript, bare=True)
-    if any(a.currency or a.words.replace(" ", "").isalpha() for a in found):
-        found = [a for a in found if a.currency] or found  # prefer what was clearly called money
+    found = [a for a in found if a.currency] or found  # prefer what was clearly called money
     readings = {v for a in found for v in (a.value, a.low, a.high, *a.other) if v is not None}
     if not readings:
         return Result(Outcome.MISSED, want)
+    gap = next((a.unknown for a in found if a.unknown), None)
+    if gap:  # our word list may be at fault, so never call this wrong
+        return Result(Outcome.UNCLEAR, want, unknown=gap)
     if readings == {want}:
         return Result(Outcome.RIGHT, want, want)
     if want in readings:

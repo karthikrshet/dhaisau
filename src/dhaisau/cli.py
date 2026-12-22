@@ -34,6 +34,8 @@ def describe(found: Amount) -> str:
     note = ""
     if found.other:
         note = f"  (or {', '.join(rupees(v) for v in found.other)}: ask)"
+    elif found.unknown:
+        note = f"  (but I do not know the word {found.unknown}: ask)"
     elif found.informal:
         note = "  (shorthand: ask)"
     return rupees(found.value) + note
