@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dhaisau"
+version = "0.1.0"
+description = "Did the machine hear the right amount of money? Spoken amounts in Hindi, Kannada, English and mixtures of them."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Karthik Rajesh Shet", email = "kartikrshet@gmail.com" }]
+keywords = ["speech-recognition", "asr", "hindi", "kannada", "hinglish", "indic", "numbers", "payments", "voice-agents", "evaluation"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Typing :: Typed"]
+
+[project.urls]
+Repository = "https://github.com/karthikrshet/dhaisau"
+
+[project.scripts]
+dhaisau = "dhaisau.cli:run"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "mypy>=1.11", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+strict = true
+packages = ["dhaisau"]
+mypy_path = "src"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "PT", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Indian scripts are the point here, not a typo
