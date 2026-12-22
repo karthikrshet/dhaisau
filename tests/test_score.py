@@ -5,12 +5,13 @@ from pathlib import Path
 import pytest
 
 from dhaisau import Outcome, score, summarise
-from dhaisau.cli import main, rupees
+from dhaisau.cli import main
+from dhaisau.guard import figure
 from dhaisau.prompts import sheet
 
 
 @pytest.mark.parametrize(("heard", "outcome"), [
-    ("ढाई सौ रुपये भेज दो", Outcome.RIGHT), ("dhai sau", Outcome.RIGHT), ("₹250 bhej do", Outcome.RIGHT), ("250 bhej do", Outcome.RIGHT),
+    ("ढाई सौ रुपये भेज दो", Outcome.RIGHT), ("dhai sau", Outcome.RIGHT), ("₹250 bhej do", Outcome.RIGHT), ("250 bhej do", Outcome.RIGHT), ("250 भेज दो", Outcome.RIGHT), ("250 ट्रांसफर कर दो", Outcome.RIGHT),
     ("dhai hazaar rupaye", Outcome.WRONG), ("bhej do", Outcome.MISSED), ("", Outcome.MISSED),
     ("do dhai sau", Outcome.UNCLEAR), ("ek sau pachblah rupaye", Outcome.UNCLEAR), ("two fifty", Outcome.RIGHT),
 ])
@@ -52,7 +53,7 @@ def test_prompt_sheets(language: str) -> None:
 
 
 def test_indian_commas() -> None:
-    assert [rupees(Decimal(v)) for v in ("5", "999", "1000", "125000", "10000000.5")] == ["₹5", "₹999", "₹1,000", "₹1,25,000", "₹1,00,00,000.50"]
+    assert [figure(Decimal(v)) for v in ("5", "999", "1000", "125000", "10000000.5")] == ["₹5", "₹999", "₹1,000", "₹1,25,000", "₹1,00,00,000.50"]
 
 
 def test_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
