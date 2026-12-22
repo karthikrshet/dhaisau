@@ -109,7 +109,10 @@ def test_unfinished_runs_are_not_published(store: Store, tmp_path: Path, capsys:
     assert not (tmp_path / "site").exists()
 
 
-def test_training_never_touches_the_test(store: Store, tmp_path: Path) -> None:
+def test_training_never_touches_the_test(store: Store, pack: Pack, tmp_path: Path) -> None:
+    for n, code in enumerate(["DHAKAR22", "DHAKAR33", "DHAKAR44", "DHAKAR55", "DHAKAR66", "DHAKAR77", "DHAKAR88", "DHAKAR99", "DHAKARAA", "DHAKARBB", "DHAKARCC", "DHAKARDD"]):
+        store.add(pack(code, language=("hi", "kn")[n % 2], seed=n + 20))
+    store.decide("KS", dict.fromkeys(store.clips, True))
     made = manifests(store, tmp_path / "out")
     rows = {name: [json.loads(line) for line in (tmp_path / "out" / f"{name}.json").read_text("utf-8").splitlines()] for name in ("train", "check")}
     people = {name: {Path(r["audio_filepath"]).name[:8] for r in some} for name, some in rows.items()}
@@ -119,7 +122,7 @@ def test_training_never_touches_the_test(store: Store, tmp_path: Path) -> None:
     assert people["check"]
     assert not people["train"] & people["check"]
     assert not (people["train"] | people["check"]) & test
-    assert "₹" not in rows["train"][0]["text"]
+    assert {r["lang"] for r in rows["train"]} == {r["lang"] for r in rows["check"]}
 
 
 def test_training_needs_people_who_agreed(tmp_path: Path, pack: Pack) -> None:

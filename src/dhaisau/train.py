@@ -24,12 +24,18 @@ def manifests(store: Store, out: Path) -> Written:
     if problems:
         raise ValueError(f"fix the data first: {problems[0]}")
     clips = store.select(splits=["train"])
-    people = sorted({c.speaker for c in clips}, key=lambda code: hashlib.sha256(f"check:{code}".encode()).hexdigest())
-    if len(people) < 2:
-        raise ValueError("training needs at least two people who agreed to it and were not picked for the test set")
-    held = set(people[: max(1, len(people) // 7)])
+    held: set[str] = set()
+    people: set[str] = set()
+    for language in sorted({c.language for c in clips}):  # each language needs its own people to check with
+        some = sorted({c.speaker for c in clips if c.language == language}, key=lambda code: hashlib.sha256(f"check:{code}".encode()).hexdigest())
+        if len(some) > 1:
+            people |= set(some)
+            held |= set(some[: max(1, len(some) // 7)])
+    if not people:
+        raise ValueError("training needs at least two people of one language who agreed to it and were not picked for the test set")
+    clips = [c for c in clips if c.speaker in people]
     test = {c.speaker for c in store.select(checked=False)}
-    if test & set(people):
+    if test & people:
         raise AssertionError("a test speaker reached the training set")
     out.mkdir(parents=True, exist_ok=True)
     counts = {"train": 0, "check": 0}
