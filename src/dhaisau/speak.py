@@ -42,7 +42,7 @@ def hindi(rupees: int, script: Script = "latin") -> list[str]:
     for scale in _HINDI_SCALES:
         times = Fraction(rupees, scale[0])
         whole, part = times.numerator // times.denominator, times % 1
-        if times > 99 or (part == 0) or part.denominator not in (2, 4):
+        if times > (10 if scale[0] == 100 else 99) or (part == 0) or part.denominator not in (2, 4):
             continue
         if times == Fraction(3, 2):
             said = dedh
