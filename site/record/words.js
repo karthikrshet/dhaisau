@@ -2,6 +2,13 @@
 // change FORM here and CONSENT in src/dhaisau/collect.py together.
 export const FORM = '2026-12';
 
+// Set to true once a native speaker has compared the text with the English one. Until then the page says so.
+export const REVIEWED = { en: true, hi: false, kn: false };
+export const NOT_REVIEWED = {
+  hi: 'इस अनुवाद की जाँच अभी किसी हिंदी भाषी ने नहीं की है। कहीं फ़र्क़ हो, तो अंग्रेज़ी वाला पाठ मान्य है।',
+  kn: 'ಈ ಅನುವಾದವನ್ನು ಕನ್ನಡ ಮಾತೃಭಾಷೆಯವರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ. ವ್ಯತ್ಯಾಸ ಇದ್ದರೆ ಇಂಗ್ಲಿಷ್ ಪಠ್ಯವೇ ಮಾನ್ಯ.',
+};
+
 export const WORDS = {
   en: {
     title: 'Lend your voice',

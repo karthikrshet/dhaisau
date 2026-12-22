@@ -28,7 +28,7 @@ _FILLER = set("""hai he please do kar karo kardo kariye bhej bhejo bhejiye de di
 है प्लीज कर करो कीजिए भेज भेजो दो दे दीजिए ಮಾಡಿ ಕಳಿಸಿ ಕಳಿಸು ಪ್ಲೀಸ್ ಸರ್""".split())
 
 _SAY = {
-    "hi": {"which": "कितने रुपये?", "confirm": "{words}, यानी {figure}। भेज दूं? हां या नहीं?", "choose": "{options}? पूरी रकम बोलिए।",
+    "hi": {"which": "कितने रुपये?", "confirm": "{words}, यानी {figure}। भेज दूँ? हाँ या नहीं?", "choose": "{options}? पूरी रकम बोलिए।",
            "paid": "{figure} भेज दिए।", "stop": "ठीक है, कुछ नहीं भेजा।", "over": "{figure} सीमा से ज़्यादा है। कुछ नहीं भेजा।",
            "unsure": "भुगतान हुआ या नहीं, पक्का नहीं है। दोबारा भेजने से पहले जांच लें।", "or": " या "},
     "kn": {"which": "ಎಷ್ಟು ರೂಪಾಯಿ?", "confirm": "{words}, ಅಂದರೆ {figure}. ಕಳಿಸಲಾ? ಹೌದು ಅಥವಾ ಬೇಡ?", "choose": "{options}? ಪೂರ್ತಿ ಮೊತ್ತ ಹೇಳಿ.",

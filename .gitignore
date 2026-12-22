@@ -8,3 +8,7 @@ dist/
 # recordings and provider output stay out of git until consent is checked
 audio/
 runs/
+# made by scripts/make_sheets.py
+site/record/sheets/
+voices/
+*.nemo

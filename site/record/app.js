@@ -1,4 +1,4 @@
-import { FORM, REGIONS, WORDS } from './words.js';
+import { FORM, NOT_REVIEWED, REGIONS, REVIEWED, WORDS } from './words.js';
 import { RATE, problem, wav, zip } from './sound.js';
 
 const CONTACT = 'kartikrshet@gmail.com';
@@ -25,7 +25,7 @@ function code() {
 }
 
 function show(...nodes) {
-  main.replaceChildren(el('div', { className: 'wrap' }, ...nodes));
+  main.replaceChildren(el('div', { className: 'wrap' }, ...nodes.filter((n) => n !== null)));
   document.documentElement.lang = ui;
   for (const b of document.querySelectorAll('#tongues button')) b.setAttribute('aria-pressed', String(b.dataset.ui === ui));
 }
@@ -55,6 +55,7 @@ function consent() {
   form.onchange = () => { state.answers = read(form); };
   form.onsubmit = (event) => { event.preventDefault(); state.answers = read(form); start(form.querySelector('button')); };
   show(el('h1', {}, t.title), el('p', { className: 'lead' }, t.lead),
+    REVIEWED[ui] ? null : el('div', { className: 'note' }, el('p', {}, NOT_REVIEWED[ui]), el('p', { lang: 'en' }, 'This translation has not been checked by a native speaker yet. Where it differs, the English text counts.')),
     el('dl', { className: 'facts' }, ...t.facts.flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)]),
       el('dt', {}, t.contact), el('dd', {}, el('a', { href: `mailto:${CONTACT}` }, CONTACT))), form);
 }
