@@ -20,6 +20,10 @@ def _first(entry: tuple[str, str], script: Script) -> str:
     return entry[0 if script == "native" else 1].split()[0]
 
 
+def _scales(scales: list[tuple[int, str, str]], script: Script) -> list[tuple[int, str]]:
+    return [(size, native if script == "native" else latin) for size, native, latin in scales]
+
+
 def _check(rupees: int) -> None:
     if not 0 < rupees < MOST:
         raise ValueError(f"can only speak whole amounts from 1 to {MOST - 1}, not {rupees}")
@@ -30,15 +34,15 @@ def hindi(rupees: int, script: Script = "latin") -> list[str]:
     _check(rupees)
     words: list[str] = []
     rest = rupees
-    for size, native, latin in _HINDI_SCALES:
+    for size, name in _scales(_HINDI_SCALES, script):
         count, rest = divmod(rest, size)
         if count:
-            words += [_first(HINDI[count], script), (native if script == "native" else latin)]
+            words += [_first(HINDI[count], script), name]
     if rest:
         words.append(_first(HINDI[rest], script))
     out = [" ".join(words)]
     dedh, dhai, sava, saadhe, paune = ("डेढ़ ढाई सवा साढ़े पौने" if script == "native" else "dedh dhai sava saadhe paune").split()
-    for size, native, latin in _HINDI_SCALES:
+    for size, name in _scales(_HINDI_SCALES, script):
         times = Fraction(rupees, size)
         whole, part = times.numerator // times.denominator, times % 1
         if times > (10 if size == 100 else 99) or (part == 0) or part.denominator not in (2, 4):
@@ -57,7 +61,7 @@ def hindi(rupees: int, script: Script = "latin") -> list[str]:
             said = f"{paune} {_first(HINDI[whole + 1], script)}"
         else:
             continue
-        out.append(f"{said} {(native if script == "native" else latin)}")
+        out.append(f"{said} {name}")
     if 1100 <= rupees <= 1900 and rupees % 100 == 0:
         out.append(f"{_first(HINDI[rupees // 100], script)} {'सौ' if script == 'native' else 'sau'}")
     return out
@@ -79,15 +83,15 @@ def kannada(rupees: int, script: Script = "latin") -> list[str]:
 
     words: list[str] = []
     rest = rupees
-    for size, native, latin in _KANNADA_SCALES:
+    for size, name in _scales(_KANNADA_SCALES, script):
         count, rest = divmod(rest, size)
         if count:
-            words += [*below_thousand(count), _KANNADA_BEFORE_MORE[(native if script == "native" else latin)] if rest else (native if script == "native" else latin)]
+            words += [*below_thousand(count), _KANNADA_BEFORE_MORE[name] if rest else name]
     out = [" ".join(words + below_thousand(rest))]
-    for size, native, latin in _KANNADA_SCALES:
+    for size, name in _scales(_KANNADA_SCALES, script):
         times = Fraction(rupees, size)
         if times.denominator == 2 and 1 < times < 11:
-            out.append(f"{_first(KANNADA_HALVES[times.numerator // 2 - 1], script)} {(native if script == "native" else latin)}")
+            out.append(f"{_first(KANNADA_HALVES[times.numerator // 2 - 1], script)} {name}")
     return out
 
 
