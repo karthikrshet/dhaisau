@@ -11,10 +11,12 @@ license = "MIT"
 requires-python = ">=3.10"
 authors = [{ name = "Karthik Rajesh Shet", email = "kartikrshet@gmail.com" }]
 keywords = ["speech-recognition", "asr", "hindi", "kannada", "hinglish", "indic", "numbers", "payments", "voice-agents", "evaluation"]
-classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Typing :: Typed"]
+classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "Typing :: Typed"]
 
 [project.urls]
+Homepage = "https://karthikrshet.github.io/dhaisau/"
 Repository = "https://github.com/karthikrshet/dhaisau"
+Changelog = "https://github.com/karthikrshet/dhaisau/blob/main/CHANGELOG.md"
 
 [project.scripts]
 dhaisau = "dhaisau.cli:run"
@@ -45,3 +47,6 @@ ignore = [
   "RUF001", "RUF002", "RUF003",  # Indian scripts are the point here, not a typo
   "E501", "SIM905",  # word lists read better as words, and as full rows
 ]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
