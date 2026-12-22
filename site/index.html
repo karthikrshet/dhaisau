@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self'; font-src 'self'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>dhaisau: did the machine hear the right amount of money?</title>
+<meta name="description" content="An open test of how well speech systems hear Indian amounts of money in Hindi, Kannada and mixed speech.">
+<meta property="og:title" content="Did the machine hear the right amount of money?">
+<meta property="og:description" content="An open test of spoken amounts in Hindi, Kannada and mixed speech.">
+<meta property="og:image" content="https://karthikrshet.github.io/dhaisau/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="mark" href="./">dhaisau</a><nav><a href="#voice">Lend your voice</a><a href="https://github.com/karthikrshet/dhaisau">GitHub</a></nav></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Did the machine hear the right amount of money?</h1>
+      <p class="lead">An open test of how well speech systems hear amounts in Hindi, Kannada and the mixture people really speak.</p>
+      <div class="controls"><a class="big" href="#voice">Lend your voice</a><a class="quiet" href="#board">See the scoreboard</a></div>
+    </div>
+    <div class="case">
+      <p class="said">dhai sau bhej do</p>
+      <p class="heard good"><span>heard “dhai sau”</span><b>₹250</b><small>What the caller wanted.</small></p>
+      <p class="heard bad"><span>heard “dhai hazaar”</span><b>₹2,500</b><small>One wrong word. Ten times the money.</small></p>
+    </div>
+  </section>
+
+  <h2 id="board">Scoreboard</h2>
+  <div id="results" aria-live="polite"></div>
+
+  <h2>Four answers, never one average</h2>
+  <p>The usual measure counts wrong words. We count wrong money.</p>
+  <dl class="answers">
+    <div class="right"><dt>Right</dt><dd>The same amount, however it was written: ढाई सौ, dhai sau, 250 or ₹250.</dd></div>
+    <div class="unclear"><dt>Unclear</dt><dd>The right amount is one of several readings. A careful assistant would ask.</dd></div>
+    <div class="missed"><dt>Missed</dt><dd>No amount was heard. The assistant has to ask again.</dd></div>
+    <div class="wrong"><dt>Wrong</dt><dd>A different amount. This is the one that sends the wrong money.</dd></div>
+  </dl>
+
+  <h2 id="voice">Your voice can help</h2>
+  <p>If you are 18 or older and speak Hindi or Kannada, you can read 40 short sentences on your phone. It takes about 8 minutes. The page uploads nothing, and you choose what your recordings may be used for.</p>
+  <p>For now, we collect by invitation. <a href="mailto:kartikrshet@gmail.com?subject=dhaisau%3A%20I%20would%20like%20to%20record">Write to us</a> and we will send you your own set of sentences.</p>
+  <div class="controls"><a class="quiet" href="record/">Read what you would agree to</a></div>
+  <footer>dhaisau is an independent open-source project, not connected to any speech company. <a href="https://github.com/karthikrshet/dhaisau/blob/main/docs/METHOD.md">How scores are made</a></footer>
+</main>
+<script type="module" src="board.js"></script>
+</body>
+</html>
