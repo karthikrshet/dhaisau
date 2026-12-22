@@ -40,12 +40,12 @@ HINDI: list[tuple[str, str]] = [
     ("चौंतीस", "chauntees"), ("पैंतीस", "paintees"), ("छत्तीस", "chhattees"), ("सैंतीस", "saintees"), ("अड़तीस", "adtees"),
     ("उनतालीस उन्तालीस", "untaalees"),
     ("चालीस", "chaalees"), ("इकतालीस", "iktaalees"), ("बयालीस", "bayaalees"), ("तैंतालीस तेंतालीस", "taintaalees"),
-    ("चौवालीस चवालीस", "chauvaalees chavaalees"), ("पैंतालीस", "paintaalees"), ("छियालीस", "chhiyaalees"),
+    ("चौवालीस चवालीस चौंतालीस", "chauvaalees chavaalees chauntaalees"), ("पैंतालीस", "paintaalees"), ("छियालीस", "chhiyaalees"),
     ("सैंतालीस", "saintaalees"), ("अड़तालीस", "adtaalees"), ("उनचास", "unchaas"),
     ("पचास", "pachaas"), ("इक्यावन", "ikyaavan"), ("बावन", "baavan"), ("तिरपन तिरेपन", "tirpan"), ("चौवन चव्वन", "chauvan"),
     ("पचपन", "pachpan"), ("छप्पन", "chhappan"), ("सत्तावन", "sattaavan"), ("अट्ठावन अठावन", "atthaavan"), ("उनसठ", "unsath"),
     ("साठ", "saath"), ("इकसठ", "iksath"), ("बासठ", "baasath"), ("तिरसठ तिरेसठ", "tirsath"), ("चौंसठ चौसठ", "chaunsath"),
-    ("पैंसठ", "painsath"), ("छियासठ", "chhiyaasath"), ("सड़सठ", "sadsath"), ("अड़सठ", "adsath"), ("उनहत्तर", "unhattar"),
+    ("पैंसठ", "painsath"), ("छियासठ छयासठ", "chhiyaasath chhayaasath"), ("सड़सठ सरसठ", "sadsath sarsath"), ("अड़सठ", "adsath"), ("उनहत्तर", "unhattar"),
     ("सत्तर", "sattar"), ("इकहत्तर", "ikhattar"), ("बहत्तर", "bahattar"), ("तिहत्तर", "tihattar"), ("चौहत्तर", "chauhattar"),
     ("पचहत्तर", "pachhattar"), ("छिहत्तर", "chhihattar"), ("सतहत्तर", "satahattar"), ("अठहत्तर", "athahattar"),
     ("उन्यासी उनासी", "unyaasi unaasi"),
@@ -76,10 +76,12 @@ _KANNADA_JOINED = [("ೊಂದು", "ondu"), ("ೆರಡು", "eradu"), ("ಮೂ
 def _kannada() -> list[tuple[str, str]]:
     words = list(_KANNADA_LOW)
     for script, latin in _KANNADA_TENS:
-        words.append((script, latin))
+        stems = [ten.removesuffix("ು") for ten in script.split()]
+        words.append((" ".join([script, *stems, *(stem + "್" for stem in stems)]), latin))
         for unit, (tail, sound) in enumerate(_KANNADA_JOINED, 1):
             forms = [ten.removesuffix("ು") + tail for ten in script.split()]
             sounds = [latin.removesuffix("u") + sound]
+            forms += [f"{stem}್{_KANNADA_LOW[unit][0].split()[0]}" for stem in stems]
             if unit in (3, 4):  # both ippatta-mooru and ippat-mooru are said
                 forms += [ten.removesuffix("್ತು") + "್" + tail for ten in script.split()]
                 sounds += [latin.removesuffix("tu") + sound[1:], latin.removesuffix("u") + sound[1:]]
@@ -90,7 +92,7 @@ def _kannada() -> list[tuple[str, str]]:
 KANNADA = _kannada()
 # 100 to 900. Before another number the last vowel changes: ಇನ್ನೂರ ಐವತ್ತು.
 KANNADA_HUNDREDS: list[tuple[str, str]] = [
-    ("ನೂರು", "nooru"), ("ಇನ್ನೂರು", "innooru"), ("ಮುನ್ನೂರು", "munnooru"), ("ನಾನೂರು ನಾಲ್ಕುನೂರು ನಾಲ್ನೂರು", "naanooru naalkunooru naalnooru"),
+    ("ನೂರು", "nooru"), ("ಇನ್ನೂರು", "innooru"), ("ಮುನ್ನೂರು", "munnooru"), ("ನಾನೂರು ನಾನ್ನೂರು ನಾಲ್ಕುನೂರು ನಾಲ್ನೂರು", "naanooru naalkunooru naalnooru"),
     ("ಐನೂರು ಐದುನೂರು ಐದ್ನೂರು", "ainooru aidunooru aidnooru"), ("ಆರುನೂರು ಆರ್ನೂರು ಆರನೂರು", "aarunooru aarnooru"),
     ("ಏಳುನೂರು ಏಳ್ನೂರು ಏಳನೂರು", "elunooru elnooru"), ("ಎಂಟುನೂರು ಎಂಟ್ನೂರು ಎಂಟನೂರು", "entunooru entnooru"),
     ("ಒಂಬೈನೂರು ಒಂಬತ್ತುನೂರು ಒಂಭೈನೂರು", "ombainooru ombattunooru"),
@@ -141,8 +143,37 @@ _OTHER: list[tuple[str, Kind, Fraction, Lang]] = [
 # Everyday words that look like numbers once spelling is loose, or even before.
 WEAK = {"do", "teen", "saat", "saath", "das", "dus", "bees", "tees", "sola", "tera", "bara", "nau", "zero", "one", "elu", "sou"}
 # English words that must never be read as an Indian number word just because the spelling is close.
-NOT_NUMBERS = {"tin", "tins", "sat", "bis", "car", "char", "chars", "sola", "bass", "base", "ass", "assist", "tees", "bee", "her",
-               "she", "pain", "adult", "entry", "moor", "kati", "tara", "satara", "arabic"} - {"char", "tees", "sola"}
+NOT_NUMBERS = {"tin", "tins", "sat", "bis", "car", "bass", "base", "bee", "pain", "adult", "entry", "moor", "tara", "satara"}
+
+
+_VOWEL_SIGNS = {"ಾ": "ಆ", "ಿ": "ಇ", "ೀ": "ಈ", "ು": "ಉ", "ೆ": "ಎ", "ೇ": "ಏ", "ೈ": "ಐ", "ೊ": "ಒ", "ೋ": "ಓ"}
+
+
+@cache
+def split_hundreds(word: str) -> tuple[str, str] | None:
+    """Kannada joins a hundred to what follows: ನೂರೊಂದು is ನೂರು + ಒಂದು. Take such a word apart."""
+    if "ನೂರ" in word:
+        cut = word.index("ನೂರ") + len("ನೂರ")
+        head, rest = word[:cut], word[cut:]
+        choices = [rest, "ಅ" + rest]
+        if rest[:1] in _VOWEL_SIGNS:
+            choices += [_VOWEL_SIGNS[rest[0]] + rest[1:], rest[1:]]
+        elif rest[:1] == "್":
+            choices.append(rest[1:])
+    else:
+        loose = key(word)
+        cut = loose.find("nur") + 3
+        if cut < 3:
+            return None
+        head, rest = loose[:cut] + "u", loose[cut:]
+        choices = [rest, "a" + rest, rest.removeprefix("a")]
+    known = table()
+    first = known.get(head)
+    for choice in choices:
+        second = known.get(choice)
+        if first and first.kind == "hundreds" and second and second.kind == "number" and second.lang == "kn" and second.value > 0:
+            return head, choice
+    return None
 
 
 @cache
