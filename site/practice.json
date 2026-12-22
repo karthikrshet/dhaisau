@@ -1,0 +1,265 @@
+{
+ "synthetic": true,
+ "preview": true,
+ "speakers": 8,
+ "clips": 96,
+ "models": [
+  {
+   "name": "Model A",
+   "model": "",
+   "hosted": false,
+   "missing": 0,
+   "clips": 96,
+   "speakers": 8,
+   "right": 9,
+   "wrong": 6,
+   "unclear": 0,
+   "missed": 81,
+   "right_range": [
+    0.0417,
+    0.1687
+   ],
+   "wrong_range": [
+    0.0208,
+    0.1297
+   ],
+   "ten_times": 5,
+   "parts": [
+    {
+     "language": "hi",
+     "group": "plain",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 12,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "hi",
+     "group": "fraction",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 12,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "hi",
+     "group": "close",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 12,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "hi",
+     "group": "mixed",
+     "clips": 12,
+     "speakers": 4,
+     "right": 7,
+     "wrong": 5,
+     "unclear": 0,
+     "missed": 0,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 4
+    },
+    {
+     "language": "kn",
+     "group": "plain",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 12,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "kn",
+     "group": "fraction",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 12,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "kn",
+     "group": "close",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 12,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "kn",
+     "group": "mixed",
+     "clips": 12,
+     "speakers": 4,
+     "right": 2,
+     "wrong": 1,
+     "unclear": 0,
+     "missed": 9,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 1
+    }
+   ],
+   "ahead_of": []
+  },
+  {
+   "name": "Model B",
+   "model": "",
+   "hosted": false,
+   "missing": 0,
+   "clips": 96,
+   "speakers": 8,
+   "right": 5,
+   "wrong": 3,
+   "unclear": 0,
+   "missed": 88,
+   "right_range": [
+    0.0208,
+    0.1162
+   ],
+   "wrong_range": [
+    0.0,
+    0.0879
+   ],
+   "ten_times": 3,
+   "parts": [
+    {
+     "language": "hi",
+     "group": "plain",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 1,
+     "unclear": 0,
+     "missed": 11,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 1
+    },
+    {
+     "language": "hi",
+     "group": "fraction",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 1,
+     "unclear": 0,
+     "missed": 11,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 1
+    },
+    {
+     "language": "hi",
+     "group": "close",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 1,
+     "unclear": 0,
+     "missed": 11,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 1
+    },
+    {
+     "language": "hi",
+     "group": "mixed",
+     "clips": 12,
+     "speakers": 4,
+     "right": 4,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 8,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "kn",
+     "group": "plain",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 12,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "kn",
+     "group": "fraction",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 12,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "kn",
+     "group": "close",
+     "clips": 12,
+     "speakers": 4,
+     "right": 0,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 12,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    },
+    {
+     "language": "kn",
+     "group": "mixed",
+     "clips": 12,
+     "speakers": 4,
+     "right": 1,
+     "wrong": 0,
+     "unclear": 0,
+     "missed": 11,
+     "right_range": null,
+     "wrong_range": null,
+     "ten_times": 0
+    }
+   ],
+   "ahead_of": []
+  }
+ ],
+ "mistakes": []
+}
