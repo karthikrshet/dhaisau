@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+dist/
+.venv/
+.coverage
+.*_cache/
+.env
+# recordings and provider output stay out of git until consent is checked
+audio/
+runs/
