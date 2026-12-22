@@ -20,6 +20,7 @@ Repository = "https://github.com/karthikrshet/dhaisau"
 dhaisau = "dhaisau.cli:run"
 
 [project.optional-dependencies]
+whisper = ["sherpa-onnx>=2.0"]
 dev = ["pytest>=8", "pytest-cov", "mypy>=1.11", "ruff>=0.6"]
 
 [tool.pytest.ini_options]
@@ -30,6 +31,10 @@ addopts = "-q"
 strict = true
 packages = ["dhaisau"]
 mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = "sherpa_onnx"
+ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 120
